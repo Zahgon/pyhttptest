@@ -17,7 +17,4 @@ def execute(file):
     a given .json file, described in a JSON format and prints out
     the result of an HTTP Response in a tabular string to the stdout.
     """
-    output = execute_test_scenarios(file)
-    click.echo(output)
-
-    return None
+    pass

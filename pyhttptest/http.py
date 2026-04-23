@@ -53,17 +53,7 @@ def post(*args, **kwargs):
     :returns: :class:`Response` object or `None` if an error occurred.
     :rtype: :class:`requests.Response` or `None`
     """
-    url = args[1]
-    query_string = kwargs.get('query_string', None)
-    payload = kwargs.get('payload', None)
-    headers = kwargs.get('headers', None)
-
-    return requests.post(
-        url,
-        params=query_string,
-        json=payload,
-        headers=headers
-    )
+    pass
 
 
 def put(*args, **kwargs):
@@ -75,17 +65,7 @@ def put(*args, **kwargs):
     :returns: :class:`Response` object or `None` if an error occurred.
     :rtype: :class:`requests.Response` or `None`
     """
-    url = args[1]
-    query_string = kwargs.get('query_string', None)
-    payload = kwargs.get('payload', None)
-    headers = kwargs.get('headers', None)
-
-    return requests.put(
-        url,
-        params=query_string,
-        data=payload,
-        headers=headers
-    )
+    pass
 
 
 def delete(*args, **kwargs):
@@ -97,8 +77,4 @@ def delete(*args, **kwargs):
     :returns: :class:`Response` object or `None` if an error occurred.
     :rtype: :class:`requests.Response` or `None`
     """
-    url = args[1]
-    query_string = kwargs.get('query_string', None)
-    headers = kwargs.get('headers', None)
-
-    return requests.delete(url, params=query_string, headers=headers)
+    pass

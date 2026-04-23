@@ -42,10 +42,7 @@ def check_file_extension(func):
     """
     @wraps(func)
     def _decorator(file_path):
-        file_extension = file_path[-5:]
-        if file_extension != JSON_FILE_EXTENSION:
-            raise FileExtensionError(file_extension)
-        return func(file_path)
+        pass
     return _decorator
 
 
@@ -71,26 +68,7 @@ def validate_extract_json_properties_func_args(func):
     """
     @wraps(func)
     def _decorator(data, keys):
-        if not isinstance(data, dict):
-            raise TypeError(
-                (
-                    "Passed 'data' param argument, must be of "
-                    "data type 'dict'. Not a type of {type}.".format(
-                        type=type(data)
-                    )
-                )
-            )
-
-        if not isinstance(keys, (tuple, list, set)):
-            raise TypeError(
-                (
-                    "Passed 'keys' param argument, must be one of: "
-                    "(tuple, list, set) data types. Not a type of {type}.".format(
-                        type=type(keys)
-                    )
-                )
-            )
-        return func(data, keys)
+        pass
     return _decorator
 
 
@@ -118,37 +96,5 @@ def validate_data_against_json_schema(func):
     """
     @wraps(func)
     def _decorator(data):
-        if not isinstance(data, dict):
-            raise TypeError(
-                (
-                    "Passed 'data' param argument, must be of "
-                    "data type 'dict'. Not a type of {type}.".format(
-                        type=type(data)
-                    )
-                )
-            )
-
-        if 'verb' not in data or data['verb'].lower() not in HTTP_METHOD_NAMES:
-            raise HTTPMethodNotSupportedError(data.get('verb', 'None'))
-
-        http_schema_name = '_'.join([data['verb'].lower(), 'schema'])
-        # The key is used to extract module loaded in sys.modules
-        http_schema_module_key = '.'.join(
-            ['pyhttptest.http_schemas', http_schema_name]
-        )
-        # Extract the module instance
-        http_schema_module = modules[http_schema_module_key]
-
-        if not hasattr(http_schema_module, http_schema_name):
-            raise ValueError(
-                (
-                    'There is no appropriate JSON Schema to '
-                    'validate data against it.'
-                )
-            )
-
-        http_schema_instance = getattr(http_schema_module, http_schema_name)
-        validate(instance=data, schema=http_schema_instance)
-
-        return func(data)
+        pass
     return _decorator
